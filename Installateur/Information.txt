@@ -1,0 +1,7 @@
+Bienvenue dans l'installation du Gestionnaire de licences.
+
+Ce logiciel de grande qualité a été développé par Steven Duquette.
+
+Il permet de consulter, d'ajouter, de modifier et de supprimer des licences logicielles.
+
+Une connexion Internet est nécessaire pour accéder à la base de données distante.

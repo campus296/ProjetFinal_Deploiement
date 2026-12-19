@@ -39,7 +39,7 @@ namespace GestionnaireLicences.DataAccessLayer.Factories
 
                 using (MySqlCommand mySqlCmd = mySqlCnn.CreateCommand())
                 {
-                    mySqlCmd.CommandText = "SELECT * FROM Licences";
+                    mySqlCmd.CommandText = "SELECT * FROM licences";
 
                     using (MySqlDataReader mySqlDataReader = mySqlCmd.ExecuteReader())
                     {
