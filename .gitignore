@@ -21,8 +21,6 @@ node_modules/
 appsettings.Local.json
 
 # Publication et installation
-publish/
-Output/
 setup.exe
 
 # Système
