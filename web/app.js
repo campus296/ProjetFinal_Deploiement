@@ -3,10 +3,10 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const session = require('express-session');
 const axios = require('axios');
+const path = require('path');
 
 const app = express();
-const PORT = 3000;
-
+const PORT = process.env.PORT || 3000;
 // Middleware setup
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -29,7 +29,7 @@ app.post('/login', async (req, res) => {
     const { username, password } = req.body;
 
     try {
-        const response = await axios.post('http://auth:5000/auth', { 
+        const response = await axios.post(process.env.AUTH_URL, {
             username,
             password
         });
@@ -51,7 +51,7 @@ app.get('/download', (req, res) => {
     if (!req.session.user) {
         return res.redirect('/'); // Redirect to home if not logged in
     }
-    const filePath = path.join('Path', 'setup.exe'); // Chemin vers votre fichier setup.exe
+    const filePath = path.join(__dirname, 'setup.exe'); // Chemin vers votre fichier setup.exe
     res.download(filePath, 'setup.exe', (err) => {
         if (err) {
             console.error("Erreur lors du téléchargement :", err);
